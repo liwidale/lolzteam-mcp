@@ -1,7 +1,7 @@
 import type { EndpointCatalog } from "./types.ts";
 
 export const forumCatalog: EndpointCatalog = {
-  "version": "1.1.46a",
+  "version": "1.1.47",
   "endpoints": {
     "Assets.Css": {
       "method": "GET",
@@ -625,10 +625,10 @@ export const forumCatalog: EndpointCatalog = {
       ],
       "description": "Detail information of a post."
     },
-    "Posts.Likes": {
+    "Posts.Reactions": {
       "method": "GET",
-      "path": "/posts/{post_id}/likes",
-      "summary": "Get Post Likes",
+      "path": "/posts/{post_id}/reactions",
+      "summary": "Get Post Reactions",
       "scopes": [
         "read"
       ],
@@ -653,7 +653,7 @@ export const forumCatalog: EndpointCatalog = {
           "description": "Number of users in a page."
         }
       ],
-      "description": "List of users who liked a post."
+      "description": "List of users who reacted to post."
     },
     "Posts.ReportReasons": {
       "method": "GET",
@@ -959,10 +959,10 @@ export const forumCatalog: EndpointCatalog = {
       ],
       "description": "List of users whom are followed by a user."
     },
-    "Users.Likes": {
+    "Users.Reactions": {
       "method": "GET",
-      "path": "/users/{user_id}/likes",
-      "summary": "Get User Likes",
+      "path": "/users/{user_id}/reactions",
+      "summary": "Get User Reactions",
       "scopes": [
         "read"
       ],
@@ -981,20 +981,10 @@ export const forumCatalog: EndpointCatalog = {
           "description": "Filter by forum section."
         },
         {
-          "name": "like_type",
-          "in": "query",
-          "type": "string",
-          "description": "Like type.",
-          "values": [
-            "like",
-            "like2"
-          ]
-        },
-        {
           "name": "type",
           "in": "query",
           "type": "string",
-          "description": "Likes type.",
+          "description": "Reactions type.",
           "values": [
             "gotten",
             "given"
@@ -1022,7 +1012,7 @@ export const forumCatalog: EndpointCatalog = {
           "name": "search_user_id",
           "in": "query",
           "type": "integer",
-          "description": "Get only likes from specified user."
+          "description": "Get only reactions from specified user."
         },
         {
           "name": "stats",
@@ -1031,7 +1021,7 @@ export const forumCatalog: EndpointCatalog = {
           "description": "Show weekly statistics."
         }
       ],
-      "description": "Get information about user likes."
+      "description": "Get user reactions."
     },
     "Users.Ignored": {
       "method": "GET",
@@ -1192,10 +1182,10 @@ export const forumCatalog: EndpointCatalog = {
       ],
       "description": "Get Profile Post Report Reasons."
     },
-    "ProfilePosts.Likes": {
+    "ProfilePosts.Reactions": {
       "method": "GET",
-      "path": "/profile-posts/{profile_post_id}/likes",
-      "summary": "Get Profile Post Likes",
+      "path": "/profile-posts/{profile_post_id}/reactions",
+      "summary": "Get Profile Post Reactions",
       "scopes": [
         "read"
       ],
@@ -1208,7 +1198,7 @@ export const forumCatalog: EndpointCatalog = {
           "required": true
         }
       ],
-      "description": "List of users who liked a profile post."
+      "description": "List of users who reacted to a profile post."
     },
     "ProfilePosts.Comments.List": {
       "method": "GET",
@@ -1906,8 +1896,7 @@ export const forumCatalog: EndpointCatalog = {
     "Posts.Create": "POST /posts: POST requests can change data",
     "Posts.Edit": "PUT /posts/{post_id}: PUT requests can change data",
     "Posts.Delete": "DELETE /posts/{post_id}: DELETE requests can change data",
-    "Posts.Like": "POST /posts/{post_id}/likes: POST requests can change data",
-    "Posts.Unlike": "DELETE /posts/{post_id}/likes: DELETE requests can change data",
+    "Posts.React": "POST /posts/{post_id}/react: POST requests can change data",
     "Posts.Report": "POST /posts/{post_id}/report: POST requests can change data",
     "Posts.Comments.Create": "POST /posts/comments: POST requests can change data",
     "Posts.Comments.Edit": "PUT /posts/comments: PUT requests can change data",
@@ -1923,6 +1912,7 @@ export const forumCatalog: EndpointCatalog = {
     "Users.Background.Crop": "POST /users/{user_id}/background/crop: POST requests can change data",
     "Users.Follow": "POST /users/{user_id}/followers: POST requests can change data",
     "Users.Unfollow": "DELETE /users/{user_id}/followers: DELETE requests can change data",
+    "Users.Mentions": "POST /users/{user_id}/mentions: POST requests can change data",
     "Users.Ignore": "POST /users/{user_id}/ignore: POST requests can change data",
     "Users.IgnoreEdit": "PUT /users/{user_id}/ignore: PUT requests can change data",
     "Users.Unignore": "DELETE /users/{user_id}/ignore: DELETE requests can change data",
@@ -1934,8 +1924,7 @@ export const forumCatalog: EndpointCatalog = {
     "ProfilePosts.Create": "POST /profile-posts: POST requests can change data",
     "ProfilePosts.Stick": "POST /profile-posts/{profile_post_id}/stick: POST requests can change data",
     "ProfilePosts.Unstick": "DELETE /profile-posts/{profile_post_id}/stick: DELETE requests can change data",
-    "ProfilePosts.Like": "POST /profile-posts/{profile_post_id}/likes: POST requests can change data",
-    "ProfilePosts.Unlike": "DELETE /profile-posts/{profile_post_id}/likes: DELETE requests can change data",
+    "ProfilePosts.React": "POST /profile-posts/{profile_post_id}/react: POST requests can change data",
     "ProfilePosts.Comments.Create": "POST /profile-posts/comments: POST requests can change data",
     "ProfilePosts.Comments.Edit": "PUT /profile-posts/comments: PUT requests can change data",
     "ProfilePosts.Comments.Delete": "DELETE /profile-posts/comments: DELETE requests can change data",

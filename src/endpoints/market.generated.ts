@@ -1,7 +1,7 @@
 import type { EndpointCatalog } from "./types.ts";
 
 export const marketCatalog: EndpointCatalog = {
-  "version": "1.1.106",
+  "version": "1.1.108a",
   "endpoints": {
     "Category.All": {
       "method": "GET",
@@ -531,6 +531,12 @@ export const marketCatalog: EndpointCatalog = {
           "description": "Number of days the account has been offline."
         },
         {
+          "name": "daybreak_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of days the account has been offline."
+        },
+        {
           "name": "limit",
           "in": "query",
           "type": "string",
@@ -733,7 +739,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of medal IDs.",
           "items": "integer",
-          "valueCount": 189
+          "valueCount": 191
         },
         {
           "name": "medal_operator_or",
@@ -759,7 +765,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of gifts.",
           "items": "string",
-          "valueCount": 4351
+          "valueCount": 4460
         },
         {
           "name": "gift_min",
@@ -791,7 +797,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "not_country[]",
@@ -799,7 +805,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "cs2_profile_rank_min",
@@ -1058,7 +1064,8 @@ export const marketCatalog: EndpointCatalog = {
             24,
             25,
             26,
-            27
+            27,
+            28
           ]
         },
         {
@@ -1372,7 +1379,7 @@ export const marketCatalog: EndpointCatalog = {
         {
           "name": "deadlock_rank_min",
           "in": "query",
-          "type": "integer",
+          "type": "string",
           "description": "Minimum rank in Deadlock.",
           "values": [
             "Acolyte",
@@ -1392,7 +1399,7 @@ export const marketCatalog: EndpointCatalog = {
         {
           "name": "deadlock_rank_max",
           "in": "query",
-          "type": "integer",
+          "type": "string",
           "description": "Maximum rank in Deadlock.",
           "values": [
             "Acolyte",
@@ -1725,7 +1732,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of characters.",
           "items": "integer",
-          "valueCount": 124
+          "valueCount": 126
         },
         {
           "name": "genshin_character_constellations",
@@ -1747,7 +1754,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of weapons.",
           "items": "integer",
-          "valueCount": 252
+          "valueCount": 253
         },
         {
           "name": "genshin_char_min",
@@ -1839,7 +1846,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of characters.",
           "items": "integer",
-          "valueCount": 98
+          "valueCount": 99
         },
         {
           "name": "honkai_character_eidolons",
@@ -1861,7 +1868,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of weapons.",
           "items": "integer",
-          "valueCount": 170
+          "valueCount": 172
         },
         {
           "name": "honkai_char_min",
@@ -1953,7 +1960,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of Zenless Zone Zero characters.",
           "items": "integer",
-          "valueCount": 61
+          "valueCount": 62
         },
         {
           "name": "zenless_character_cinemas",
@@ -1975,7 +1982,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of Zenless Zone Zero weapons.",
           "items": "integer",
-          "valueCount": 99
+          "valueCount": 101
         },
         {
           "name": "zenless_legendary_min",
@@ -2546,7 +2553,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 155
+          "valueCount": 159
         },
         {
           "name": "not_country[]",
@@ -2554,13 +2561,19 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 155
+          "valueCount": 159
         },
         {
           "name": "daybreak",
           "in": "query",
           "type": "integer",
           "description": "Number of days the account has been offline."
+        },
+        {
+          "name": "daybreak_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of days the account has been offline."
         },
         {
           "name": "valorant_level_min",
@@ -2883,38 +2896,38 @@ export const marketCatalog: EndpointCatalog = {
           "description": "List of allowed ranks in LoL.",
           "items": "string",
           "values": [
-            "BRONZE I",
-            "BRONZE II",
-            "BRONZE III",
-            "BRONZE IV",
-            "CHALLENGER I",
-            "DIAMOND I",
-            "DIAMOND II",
-            "DIAMOND III",
-            "DIAMOND IV",
-            "EMERALD I",
-            "EMERALD II",
-            "EMERALD III",
-            "EMERALD IV",
-            "GOLD I",
-            "GOLD II",
-            "GOLD III",
-            "GOLD IV",
-            "GRANDMASTER I",
-            "IRON I",
-            "IRON II",
-            "IRON III",
+            "Unranked",
             "IRON IV",
-            "MASTER I",
-            "PLATINUM I",
-            "PLATINUM II",
-            "PLATINUM III",
-            "PLATINUM IV",
-            "SILVER I",
-            "SILVER II",
-            "SILVER III",
+            "IRON III",
+            "IRON II",
+            "IRON I",
+            "BRONZE IV",
+            "BRONZE III",
+            "BRONZE II",
+            "BRONZE I",
             "SILVER IV",
-            "Unranked"
+            "SILVER III",
+            "SILVER II",
+            "SILVER I",
+            "GOLD IV",
+            "GOLD III",
+            "GOLD II",
+            "GOLD I",
+            "PLATINUM IV",
+            "PLATINUM III",
+            "PLATINUM II",
+            "PLATINUM I",
+            "EMERALD IV",
+            "EMERALD III",
+            "EMERALD II",
+            "EMERALD I",
+            "DIAMOND IV",
+            "DIAMOND III",
+            "DIAMOND II",
+            "DIAMOND I",
+            "MASTER I",
+            "GRANDMASTER I",
+            "CHALLENGER I"
           ]
         },
         {
@@ -3194,7 +3207,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "not_country[]",
@@ -3202,7 +3215,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "daybreak",
@@ -3519,6 +3532,18 @@ export const marketCatalog: EndpointCatalog = {
             "month",
             "year"
           ]
+        },
+        {
+          "name": "min_mutual_contacts",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of mutual contacts (both sides added each other)."
+        },
+        {
+          "name": "max_mutual_contacts",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of mutual contacts (both sides added each other)."
         }
       ],
       "description": "Displays a list of accounts in a specific category according to your parameters."
@@ -4200,7 +4225,8 @@ export const marketCatalog: EndpointCatalog = {
           "values": [
             "brawl-stars",
             "clash-of-clans",
-            "clash-royale"
+            "clash-royale",
+            "hay-day"
           ]
         },
         {
@@ -4262,6 +4288,125 @@ export const marketCatalog: EndpointCatalog = {
           "in": "query",
           "type": "integer",
           "description": "Maximum fame (glory) level in Brawl Stars (1-24)."
+        },
+        {
+          "name": "brawl_gems_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum gems in Brawl Stars."
+        },
+        {
+          "name": "brawl_gems_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum gems in Brawl Stars."
+        },
+        {
+          "name": "brawl_gold_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum gold in Brawl Stars."
+        },
+        {
+          "name": "brawl_gold_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum gold in Brawl Stars."
+        },
+        {
+          "name": "brawl_power_points_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum power points in Brawl Stars."
+        },
+        {
+          "name": "brawl_power_points_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum power points in Brawl Stars."
+        },
+        {
+          "name": "brawl_bling_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum bling in Brawl Stars."
+        },
+        {
+          "name": "brawl_bling_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum bling in Brawl Stars."
+        },
+        {
+          "name": "brawl_free_name_change",
+          "in": "query",
+          "type": "string",
+          "description": "Free name change is available in Brawl Stars.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "royale_gems_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum gems in Clash Royale."
+        },
+        {
+          "name": "royale_gems_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum gems in Clash Royale."
+        },
+        {
+          "name": "royale_gold_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum gold in Clash Royale."
+        },
+        {
+          "name": "royale_gold_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum gold in Clash Royale."
+        },
+        {
+          "name": "hay_level_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum Hay Day level."
+        },
+        {
+          "name": "hay_level_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum Hay Day level."
+        },
+        {
+          "name": "hay_exp_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum Hay Day experience."
+        },
+        {
+          "name": "hay_exp_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum Hay Day experience."
+        },
+        {
+          "name": "clash_gems_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum gems in Clash of Clans."
+        },
+        {
+          "name": "clash_gems_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum gems in Clash of Clans."
         }
       ],
       "description": "Displays a list of accounts in a specific category according to your parameters."
@@ -4504,7 +4649,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "not_country[]",
@@ -4512,7 +4657,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "gmin",
@@ -5171,7 +5316,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "not_country[]",
@@ -5179,7 +5324,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "clan_members_min",
@@ -5943,7 +6088,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "not_country[]",
@@ -5951,13 +6096,19 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "daybreak",
           "in": "query",
           "type": "integer",
           "description": "Number of days the account has been offline."
+        },
+        {
+          "name": "daybreak_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of days the account has been offline."
         },
         {
           "name": "hours_played",
@@ -6069,7 +6220,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "Skins.",
           "items": "string",
-          "valueCount": 3162
+          "valueCount": 3202
         },
         {
           "name": "pickaxe[]",
@@ -6077,7 +6228,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "Pickaxes.",
           "items": "string",
-          "valueCount": 2355
+          "valueCount": 2393
         },
         {
           "name": "dance[]",
@@ -6085,7 +6236,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "Dances.",
           "items": "string",
-          "valueCount": 2242
+          "valueCount": 2274
         },
         {
           "name": "glider[]",
@@ -6093,7 +6244,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "Gliders.",
           "items": "string",
-          "valueCount": 760
+          "valueCount": 769
         },
         {
           "name": "platform[]",
@@ -6110,6 +6261,7 @@ export const marketCatalog: EndpointCatalog = {
             "GooglePlay",
             "IOSAppStore",
             "Live",
+            "LivePCKorea",
             "Nintendo",
             "OneStoreKorea",
             "PSN",
@@ -6316,12 +6468,12 @@ export const marketCatalog: EndpointCatalog = {
           "description": "STW edition.",
           "items": "string",
           "values": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
           ]
         },
         {
@@ -6331,13 +6483,21 @@ export const marketCatalog: EndpointCatalog = {
           "description": "Excluded STW editions.",
           "items": "string",
           "values": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
           ]
+        },
+        {
+          "name": "not_skin[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of Fortnite skins (outfits) the account must not have.",
+          "items": "string",
+          "valueCount": 3202
         }
       ],
       "description": "Displays a list of accounts in a specific category according to your parameters."
@@ -7072,6 +7232,12 @@ export const marketCatalog: EndpointCatalog = {
           "description": "Number of days the account has been offline."
         },
         {
+          "name": "daybreak_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of days the account has been offline."
+        },
+        {
           "name": "level_min",
           "in": "query",
           "type": "integer",
@@ -7355,7 +7521,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "not_country[]",
@@ -7363,7 +7529,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "daybreak",
@@ -7634,6 +7800,20 @@ export const marketCatalog: EndpointCatalog = {
             "month",
             "year"
           ]
+        },
+        {
+          "name": "hours_played[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of minimum hours played by game.",
+          "items": "string"
+        },
+        {
+          "name": "hours_played_max[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of maximum hours played by game.",
+          "items": "string"
         }
       ],
       "description": "Displays a list of accounts in a specific category according to your parameters."
@@ -8071,6 +8251,7 @@ export const marketCatalog: EndpointCatalog = {
             "es-es",
             "fi",
             "fr",
+            "he",
             "hi",
             "hr",
             "hu",
@@ -8113,6 +8294,7 @@ export const marketCatalog: EndpointCatalog = {
             "es-es",
             "fi",
             "fr",
+            "he",
             "hi",
             "hr",
             "hu",
@@ -8142,7 +8324,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 153
+          "valueCount": 170
         },
         {
           "name": "not_country[]",
@@ -8150,7 +8332,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 153
+          "valueCount": 170
         },
         {
           "name": "min_servers",
@@ -8282,11 +8464,11 @@ export const marketCatalog: EndpointCatalog = {
           "description": "List of age verification statuses.",
           "items": "string",
           "values": [
-            1,
-            2,
-            3,
-            4,
-            5
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
           ]
         },
         {
@@ -8296,10 +8478,10 @@ export const marketCatalog: EndpointCatalog = {
           "description": "List of account standing states.",
           "items": "string",
           "values": [
-            100,
-            200,
-            300,
-            400
+            "100",
+            "200",
+            "300",
+            "400"
           ]
         },
         {
@@ -9009,7 +9191,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "not_country[]",
@@ -9017,7 +9199,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "cookies",
@@ -9333,12 +9515,18 @@ export const marketCatalog: EndpointCatalog = {
           "description": "Number of days the account has been offline."
         },
         {
+          "name": "daybreak_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of days the account has been offline."
+        },
+        {
           "name": "country[]",
           "in": "query",
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "not_country[]",
@@ -9346,7 +9534,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 166
+          "valueCount": 128
         },
         {
           "name": "tel",
@@ -9425,6 +9613,18 @@ export const marketCatalog: EndpointCatalog = {
           "in": "query",
           "type": "integer",
           "description": "Maximum balance."
+        },
+        {
+          "name": "purchases_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of purchases in the transaction history."
+        },
+        {
+          "name": "purchases_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of purchases in the transaction history."
         }
       ],
       "description": "Displays a list of accounts in a specific category according to your parameters."
@@ -9673,9 +9873,14 @@ export const marketCatalog: EndpointCatalog = {
             "claude_max_5x",
             "claude_pro",
             "claude_raven",
+            "cursor_business",
             "cursor_enterprise",
+            "cursor_plus",
+            "cursor_premium",
             "cursor_pro",
             "cursor_pro_plus",
+            "cursor_super",
+            "cursor_team",
             "cursor_ultra",
             "glm_coding_lite",
             "glm_coding_max",
@@ -9683,10 +9888,10 @@ export const marketCatalog: EndpointCatalog = {
             "glm_team_max",
             "glm_team_pro",
             "grok_enterprise",
-            "grok_pro",
-            "grok_super_lite",
-            "grok_super_plus",
-            "grok_super_pro",
+            "grok_plus",
+            "grok_premium",
+            "grok_super",
+            "grok_ultra",
             "kimi_allegretto",
             "kimi_allegro",
             "kimi_moderato",
@@ -10130,6 +10335,23 @@ export const marketCatalog: EndpointCatalog = {
             "yes",
             "no",
             "nomatter"
+          ]
+        },
+        {
+          "name": "subscription_length_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum remaining length of subscription."
+        },
+        {
+          "name": "subscription_period_max",
+          "in": "query",
+          "type": "string",
+          "description": "In what notation is time measured for subscription_length_max.",
+          "values": [
+            "day",
+            "month",
+            "year"
           ]
         }
       ],
@@ -10662,50 +10884,52 @@ export const marketCatalog: EndpointCatalog = {
           "description": "Has donations in specific game(s) by place_id.",
           "items": "string",
           "values": [
-            142823291,
-            301549746,
-            606849621,
-            920587237,
-            1537690962,
-            1730877806,
-            2753915549,
-            2809202155,
-            3260590327,
-            4111023553,
-            4520749081,
-            4639625707,
-            5233782396,
-            8737899170,
-            9391468976,
-            10449761463,
-            12886143095,
-            13379208636,
-            13621938427,
-            13772394625,
-            15002061926,
-            15532962292,
-            16146832113,
-            16732694052,
-            17625359962,
-            17687504411,
-            18668065416,
-            18687417158,
-            73956553001240,
-            74260430392611,
-            79546208627805,
-            85896571713843,
-            87039211657390,
-            97598239454123,
-            99567941238278,
-            107573139811370,
-            108533757090220,
-            109983668079237,
-            115461597548550,
-            116495829188952,
-            123662243100680,
-            126884695634066,
-            127742093697776,
-            130739873848552
+            "142823291",
+            "301549746",
+            "606849621",
+            "920587237",
+            "1537690962",
+            "1730877806",
+            "2753915549",
+            "2809202155",
+            "3260590327",
+            "4111023553",
+            "4520749081",
+            "4639625707",
+            "5233782396",
+            "8737899170",
+            "9391468976",
+            "10449761463",
+            "12886143095",
+            "13379208636",
+            "13621938427",
+            "13772394625",
+            "15002061926",
+            "15532962292",
+            "16146832113",
+            "16732694052",
+            "17625359962",
+            "17687504411",
+            "18668065416",
+            "18687417158",
+            "73956553001240",
+            "74260430392611",
+            "79546208627805",
+            "85896571713843",
+            "87039211657390",
+            "97598239454123",
+            "99567941238278",
+            "107573139811370",
+            "107778070777162",
+            "108533757090220",
+            "109983668079237",
+            "115461597548550",
+            "116495829188952",
+            "120219252362013",
+            "123662243100680",
+            "126884695634066",
+            "127742093697776",
+            "130739873848552"
           ]
         },
         {
@@ -10757,6 +10981,28 @@ export const marketCatalog: EndpointCatalog = {
           "in": "query",
           "type": "integer",
           "description": "Maximum number of hours played in the last week."
+        },
+        {
+          "name": "headless",
+          "in": "query",
+          "type": "string",
+          "description": "Owns the Headless Horseman bundle.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "korblox",
+          "in": "query",
+          "type": "string",
+          "description": "Owns the Korblox Deathspeaker bundle.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
         }
       ],
       "description": "Displays a list of accounts in a specific category according to your parameters."
@@ -11361,7 +11607,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 229
+          "valueCount": 273
         },
         {
           "name": "not_country[]",
@@ -11369,7 +11615,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 229
+          "valueCount": 273
         },
         {
           "name": "hypixel_ban",
@@ -12337,6 +12583,7 @@ export const marketCatalog: EndpointCatalog = {
           "values": [
             "none",
             "pro",
+            "standard",
             "ultra"
           ]
         },
@@ -13579,6 +13826,8 @@ export const marketCatalog: EndpointCatalog = {
     "Managing.CheckGuarantee": "POST /{item_id}/check-guarantee: POST requests can change data",
     "Managing.ChangePassword": "POST /{item_id}/change-password: POST requests can change data",
     "Managing.TempEmailPassword": "GET /{item_id}/temp-email-password: path points to credentials or account secrets",
+    "Publishing.GetTempMail": "GET /{item_id}/get-temp-email-password: path points to credentials or account secrets",
+    "Publishing.BuyoutTempMail": "POST /{item_id}/get-temp-email-password: POST requests can change data",
     "Managing.Tag": "POST /{item_id}/tag: POST requests can change data",
     "Managing.Untag": "DELETE /{item_id}/tag: DELETE requests can change data",
     "Managing.PublicTag": "POST /{item_id}/public-tag: POST requests can change data",
@@ -13603,6 +13852,7 @@ export const marketCatalog: EndpointCatalog = {
     "Payments.Invoice.Get": "GET /invoice: requires the private invoice scope",
     "Payments.Invoice.Create": "POST /invoice: POST requests can change data",
     "Payments.Invoice.List": "GET /invoice/list: requires the private invoice scope",
+    "Payments.Invoice.Refund": "POST /invoice/refund: POST requests can change data",
     "Payments.Balance.List": "GET /balance/exchange: requires the private payment scope",
     "Payments.BalanceExchange": "POST /balance/exchange: POST requests can change data",
     "Payments.Transfer": "POST /balance/transfer: POST requests can change data",
