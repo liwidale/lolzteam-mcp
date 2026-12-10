@@ -1,7 +1,7 @@
 import type { EndpointCatalog } from "./types.ts";
 
 export const marketCatalog: EndpointCatalog = {
-  "version": "1.1.108a",
+  "version": "1.1.109",
   "endpoints": {
     "Category.All": {
       "method": "GET",
@@ -13570,6 +13570,29 @@ export const marketCatalog: EndpointCatalog = {
       ],
       "description": "Returns the list of items currently in your cart."
     },
+    "Managing.Discount.List": {
+      "method": "GET",
+      "path": "/discounts",
+      "summary": "Get Discount Requests",
+      "scopes": [
+        "market"
+      ],
+      "params": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer",
+          "description": "The number of the page to display results from."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer",
+          "description": "Number of requests per page."
+        }
+      ],
+      "description": "Returns discount requests. Both pending and approved requests are included."
+    },
     "CustomDiscounts.Get": {
       "method": "GET",
       "path": "/custom-discounts",
@@ -13800,9 +13823,9 @@ export const marketCatalog: EndpointCatalog = {
     "Purchasing.FastBuy": "POST /{item_id}/fast-buy: POST requests can change data",
     "Purchasing.Check": "POST /{item_id}/check-account: POST requests can change data",
     "Purchasing.Confirm": "POST /{item_id}/confirm-buy: POST requests can change data",
-    "Purchasing.DiscountRequest": "POST /{item_id}/discount: POST requests can change data",
-    "Purchasing.DiscountReview": "PUT /{item_id}/discount: PUT requests can change data",
-    "Purchasing.DiscountCancel": "DELETE /{item_id}/discount: DELETE requests can change data",
+    "Purchasing.Discount.Request": "POST /{item_id}/discount: POST requests can change data",
+    "Managing.Discount.Review": "PUT /{item_id}/discount: PUT requests can change data",
+    "Purchasing.Discount.Cancel": "DELETE /{item_id}/discount: DELETE requests can change data",
     "CustomDiscounts.Create": "POST /custom-discounts: POST requests can change data",
     "CustomDiscounts.Edit": "PUT /custom-discounts/{discount_id}: PUT requests can change data",
     "CustomDiscounts.Delete": "DELETE /custom-discounts/{discount_id}: DELETE requests can change data",
