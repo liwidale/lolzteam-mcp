@@ -1,7 +1,7 @@
 import type { EndpointCatalog } from "./types.ts";
 
 export const marketCatalog: EndpointCatalog = {
-  "version": "1.1.109",
+  "version": "1.1.110",
   "endpoints": {
     "Category.All": {
       "method": "GET",
@@ -739,7 +739,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of medal IDs.",
           "items": "integer",
-          "valueCount": 191
+          "valueCount": 192
         },
         {
           "name": "medal_operator_or",
@@ -765,7 +765,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of gifts.",
           "items": "string",
-          "valueCount": 4460
+          "valueCount": 4505
         },
         {
           "name": "gift_min",
@@ -797,7 +797,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "not_country[]",
@@ -805,7 +805,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "cs2_profile_rank_min",
@@ -1453,6 +1453,1269 @@ export const marketCatalog: EndpointCatalog = {
       ],
       "description": "Displays a list of accounts in a specific category according to your parameters."
     },
+    "Category.SteamToken": {
+      "method": "GET",
+      "path": "/steam-token",
+      "summary": "Steam Token (NFA)",
+      "scopes": [
+        "market"
+      ],
+      "params": [
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string",
+          "description": "Next page cursor."
+        },
+        {
+          "name": "pmin",
+          "in": "query",
+          "type": "number",
+          "description": "Minimal price of account (Inclusive)."
+        },
+        {
+          "name": "pmax",
+          "in": "query",
+          "type": "number",
+          "description": "Maximum price of account (Inclusive)."
+        },
+        {
+          "name": "title",
+          "in": "query",
+          "type": "string",
+          "description": "The word or words contained in the account title."
+        },
+        {
+          "name": "order_by",
+          "in": "query",
+          "type": "string",
+          "description": "Order by.",
+          "values": [
+            "price_to_up",
+            "price_to_down",
+            "pdate_to_down",
+            "pdate_to_up",
+            "pdate_to_down_upload",
+            "pdate_to_up_upload",
+            "edate_to_up",
+            "edate_to_down",
+            "ddate_to_up",
+            "ddate_to_down",
+            "auto_buy_diff_to_up",
+            "auto_buy_diff_to_down"
+          ]
+        },
+        {
+          "name": "tag_id[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of tag ids (Tag list is available via GET /me).",
+          "items": "integer"
+        },
+        {
+          "name": "not_tag_id[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of tag ids that won't be included (Tag list is available via GET /me).",
+          "items": "integer"
+        },
+        {
+          "name": "public_tag_id[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of tag ids (Tag list is available via GET /me).",
+          "items": "integer"
+        },
+        {
+          "name": "not_public_tag_id[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of tag ids that won't be included (Tag list is available via GET /me).",
+          "items": "integer"
+        },
+        {
+          "name": "origin[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of account origins.",
+          "items": "string",
+          "values": [
+            "brute",
+            "phishing",
+            "stealer",
+            "autoreg",
+            "personal",
+            "resale",
+            "dummy",
+            "self_registration",
+            "retrieve_via_support"
+          ]
+        },
+        {
+          "name": "not_origin[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of account origins that won't be included.",
+          "items": "string",
+          "values": [
+            "brute",
+            "phishing",
+            "stealer",
+            "autoreg",
+            "personal",
+            "resale",
+            "dummy",
+            "self_registration",
+            "retrieve_via_support"
+          ]
+        },
+        {
+          "name": "user_id",
+          "in": "query",
+          "type": "integer",
+          "description": "Search accounts of user."
+        },
+        {
+          "name": "nsb",
+          "in": "query",
+          "type": "boolean",
+          "description": "Not sold before."
+        },
+        {
+          "name": "sb",
+          "in": "query",
+          "type": "boolean",
+          "description": "Sold before."
+        },
+        {
+          "name": "nsb_by_me",
+          "in": "query",
+          "type": "boolean",
+          "description": "Not sold by me before."
+        },
+        {
+          "name": "sb_by_me",
+          "in": "query",
+          "type": "boolean",
+          "description": "Sold by me before."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "type": "string",
+          "description": "Currency in which the cost of the account will be searched.",
+          "values": [
+            "rub",
+            "uah",
+            "kzt",
+            "byn",
+            "usd",
+            "eur",
+            "gbp",
+            "cny",
+            "try",
+            "jpy",
+            "brl"
+          ]
+        },
+        {
+          "name": "email_login_data",
+          "in": "query",
+          "type": "boolean",
+          "description": "Has email login data."
+        },
+        {
+          "name": "email_type[]",
+          "in": "query",
+          "type": "array",
+          "description": "Email type.",
+          "items": "string",
+          "values": [
+            "autoreg",
+            "native",
+            "no",
+            "no_market"
+          ]
+        },
+        {
+          "name": "email_provider[]",
+          "in": "query",
+          "type": "array",
+          "description": "Email provider.",
+          "items": "string",
+          "values": [
+            "other",
+            "rambler",
+            "outlook",
+            "firstmail",
+            "notletters",
+            "mail_ru"
+          ]
+        },
+        {
+          "name": "not_email_provider[]",
+          "in": "query",
+          "type": "array",
+          "description": "Email provider.",
+          "items": "string",
+          "values": [
+            "other",
+            "rambler",
+            "outlook",
+            "firstmail",
+            "notletters",
+            "mail_ru"
+          ]
+        },
+        {
+          "name": "parse_same_item_ids",
+          "in": "query",
+          "type": "boolean",
+          "description": "Parse same item ids."
+        },
+        {
+          "name": "item_domain",
+          "in": "query",
+          "type": "string",
+          "description": "Domain of native/autoreg email."
+        },
+        {
+          "name": "game[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of games.",
+          "items": "integer"
+        },
+        {
+          "name": "not_game[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of games to exclude.",
+          "items": "integer"
+        },
+        {
+          "name": "hours_played",
+          "in": "query",
+          "type": "object",
+          "description": "List of minimum hours played by game.",
+          "items": "integer"
+        },
+        {
+          "name": "hours_played_max",
+          "in": "query",
+          "type": "object",
+          "description": "List of maximum hours played by game.",
+          "items": "integer"
+        },
+        {
+          "name": "eg",
+          "in": "query",
+          "type": "integer",
+          "description": "Guarantee type.",
+          "values": [
+            -1,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "vac[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of VAC bans by game.",
+          "items": "integer"
+        },
+        {
+          "name": "vac_skip_game_check",
+          "in": "query",
+          "type": "boolean",
+          "description": "Don't check game existence while checking for vac."
+        },
+        {
+          "name": "rt",
+          "in": "query",
+          "type": "string",
+          "description": "Has community ban.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "trade_ban",
+          "in": "query",
+          "type": "string",
+          "description": "Has lifetime trade ban.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "trade_limit",
+          "in": "query",
+          "type": "string",
+          "description": "Has temporary trade limit.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "daybreak",
+          "in": "query",
+          "type": "integer",
+          "description": "Number of days the account has been offline."
+        },
+        {
+          "name": "daybreak_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of days the account has been offline."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "string",
+          "description": "Has 5 $ limit.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "mafile",
+          "in": "query",
+          "type": "string",
+          "description": "Has .mafile (Steam Guard Authenticator).",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "reg",
+          "in": "query",
+          "type": "integer",
+          "description": "How old is the account."
+        },
+        {
+          "name": "reg_period",
+          "in": "query",
+          "type": "string",
+          "description": "In what notation is time measured.",
+          "values": [
+            "day",
+            "month",
+            "year"
+          ]
+        },
+        {
+          "name": "lmin",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum level."
+        },
+        {
+          "name": "lmax",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum level."
+        },
+        {
+          "name": "wingman_rmin",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum rank in CS2 Wingman.",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "name": "wingman_rmax",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum rank in CS2 Wingman.",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "name": "no_vac",
+          "in": "query",
+          "type": "boolean",
+          "description": "Has no VAC ban."
+        },
+        {
+          "name": "mm_ban",
+          "in": "query",
+          "type": "string",
+          "description": "Has CS2 Matchmaking ban.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "balance_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum balance."
+        },
+        {
+          "name": "balance_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum balance."
+        },
+        {
+          "name": "inv_game",
+          "in": "query",
+          "type": "integer",
+          "description": "Game ID to check inventory price.",
+          "values": [
+            440,
+            570,
+            730,
+            753,
+            232090,
+            252490,
+            304930,
+            322330,
+            578080
+          ]
+        },
+        {
+          "name": "inv_min",
+          "in": "query",
+          "type": "number",
+          "description": "Minimum inventory price for game."
+        },
+        {
+          "name": "inv_max",
+          "in": "query",
+          "type": "number",
+          "description": "Maximum inventory price for game."
+        },
+        {
+          "name": "friends_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of friends."
+        },
+        {
+          "name": "friends_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of friends."
+        },
+        {
+          "name": "gmin",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of games."
+        },
+        {
+          "name": "gmax",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of games."
+        },
+        {
+          "name": "win_count_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of wins."
+        },
+        {
+          "name": "win_count_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of wins."
+        },
+        {
+          "name": "medal_id[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of medal IDs.",
+          "items": "integer",
+          "valueCount": 192
+        },
+        {
+          "name": "medal_operator_or",
+          "in": "query",
+          "type": "boolean",
+          "description": "Search for medals using \"OR\" instead of \"AND\"."
+        },
+        {
+          "name": "medal_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of medals."
+        },
+        {
+          "name": "medal_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of medals."
+        },
+        {
+          "name": "gift[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of gifts.",
+          "items": "string",
+          "valueCount": 4505
+        },
+        {
+          "name": "gift_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of gifts."
+        },
+        {
+          "name": "gift_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of gifts."
+        },
+        {
+          "name": "recently_hours_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of recently played hours."
+        },
+        {
+          "name": "recently_hours_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of recently played hours."
+        },
+        {
+          "name": "country[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of allowed countries.",
+          "items": "string",
+          "valueCount": 169
+        },
+        {
+          "name": "not_country[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of disallowed countries.",
+          "items": "string",
+          "valueCount": 169
+        },
+        {
+          "name": "cs2_profile_rank_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum CS2 rank."
+        },
+        {
+          "name": "cs2_profile_rank_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum CS2 rank."
+        },
+        {
+          "name": "solommr_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of Dota 2 MMR."
+        },
+        {
+          "name": "solommr_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of Dota 2 MMR."
+        },
+        {
+          "name": "d2_game_count_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of Dota 2 games."
+        },
+        {
+          "name": "d2_game_count_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of Dota 2 games."
+        },
+        {
+          "name": "d2_win_count_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of Dota 2 wins."
+        },
+        {
+          "name": "d2_win_count_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of Dota 2 wins."
+        },
+        {
+          "name": "d2_behavior_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of Dota 2 behavior."
+        },
+        {
+          "name": "d2_behavior_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of Dota 2 behavior."
+        },
+        {
+          "name": "faceit_lvl_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum FACEIT level."
+        },
+        {
+          "name": "faceit_lvl_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum FACEIT level."
+        },
+        {
+          "name": "points_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of Steam points."
+        },
+        {
+          "name": "points_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of Steam points."
+        },
+        {
+          "name": "relevant_gmin",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of relevant games."
+        },
+        {
+          "name": "relevant_gmax",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of relevant games."
+        },
+        {
+          "name": "last_trans_date",
+          "in": "query",
+          "type": "integer",
+          "description": "How old is last transaction."
+        },
+        {
+          "name": "last_trans_date_period",
+          "in": "query",
+          "type": "string",
+          "description": "In what notation is time measured.",
+          "values": [
+            "day",
+            "month",
+            "year"
+          ]
+        },
+        {
+          "name": "last_trans_date_later",
+          "in": "query",
+          "type": "integer",
+          "description": "How new is last transaction."
+        },
+        {
+          "name": "last_trans_date_period_later",
+          "in": "query",
+          "type": "string",
+          "description": "In what notation is time measured.",
+          "values": [
+            "day",
+            "month",
+            "year"
+          ]
+        },
+        {
+          "name": "no_trans",
+          "in": "query",
+          "type": "boolean",
+          "description": "Has no transactions."
+        },
+        {
+          "name": "trans",
+          "in": "query",
+          "type": "boolean",
+          "description": "Has transactions."
+        },
+        {
+          "name": "gifts_purchase_min",
+          "in": "query",
+          "type": "number",
+          "description": "Minimum amount spent on gifts."
+        },
+        {
+          "name": "gifts_purchase_max",
+          "in": "query",
+          "type": "number",
+          "description": "Maximum amount spent on gifts."
+        },
+        {
+          "name": "refunds_purchase_min",
+          "in": "query",
+          "type": "number",
+          "description": "Minimum amount of refunds."
+        },
+        {
+          "name": "refunds_purchase_max",
+          "in": "query",
+          "type": "number",
+          "description": "Minimum amount of refunds."
+        },
+        {
+          "name": "ingame_purchase_min",
+          "in": "query",
+          "type": "number",
+          "description": "Minimum spend amount on in-game purchases."
+        },
+        {
+          "name": "ingame_purchase_max",
+          "in": "query",
+          "type": "number",
+          "description": "Maximum spend amount on in-game purchases."
+        },
+        {
+          "name": "games_purchase_min",
+          "in": "query",
+          "type": "number",
+          "description": "Minimum spend amount on all purchases."
+        },
+        {
+          "name": "games_purchase_max",
+          "in": "query",
+          "type": "number",
+          "description": "Maximum spend amount on all purchases."
+        },
+        {
+          "name": "purchase_min",
+          "in": "query",
+          "type": "number",
+          "description": "Minimum spend amount on all purchases."
+        },
+        {
+          "name": "purchase_max",
+          "in": "query",
+          "type": "number",
+          "description": "Maximum spend amount on all purchases."
+        },
+        {
+          "name": "has_activated_keys",
+          "in": "query",
+          "type": "string",
+          "description": "Has activated keys.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "elo_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum Premier ELO in CS2."
+        },
+        {
+          "name": "elo_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum Premier ELO in CS2."
+        },
+        {
+          "name": "cs2_map_rank",
+          "in": "query",
+          "type": "integer",
+          "description": "Map for rank in CS2.",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ]
+        },
+        {
+          "name": "cs2_map_rmin",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum rank in CS2 on a certain map.",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "name": "cs2_map_rmax",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum rank in CS2 on a certain map.",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "name": "has_faceit",
+          "in": "query",
+          "type": "string",
+          "description": "Has FACEIT account.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "faceit_csgo_lvl_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum FACEIT level."
+        },
+        {
+          "name": "faceit_csgo_lvl_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum FACEIT level."
+        },
+        {
+          "name": "rust_deaths_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of Rust deaths"
+        },
+        {
+          "name": "rust_deaths_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of Rust deaths"
+        },
+        {
+          "name": "rust_kills_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of Rust kills"
+        },
+        {
+          "name": "rust_kills_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of Rust kills"
+        },
+        {
+          "name": "d2_last_match_date",
+          "in": "query",
+          "type": "integer",
+          "description": "How old is last match of Dota 2."
+        },
+        {
+          "name": "d2_last_match_date_period",
+          "in": "query",
+          "type": "string",
+          "description": "In what notation is time measured.",
+          "values": [
+            "day",
+            "month",
+            "year"
+          ]
+        },
+        {
+          "name": "cards_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of available to collect trading cards."
+        },
+        {
+          "name": "cards_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of available to collect trading cards."
+        },
+        {
+          "name": "cards_games_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of available games with available to collect trading cards."
+        },
+        {
+          "name": "cards_games_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of available games with available to collect trading cards."
+        },
+        {
+          "name": "skip_vac_inv",
+          "in": "query",
+          "type": "boolean",
+          "description": "Ignore inventory value if game has VAC ban."
+        },
+        {
+          "name": "market",
+          "in": "query",
+          "type": "string",
+          "description": "Has market available.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "reg_after",
+          "in": "query",
+          "type": "integer",
+          "description": "How young is the account."
+        },
+        {
+          "name": "reg_after_period",
+          "in": "query",
+          "type": "string",
+          "description": "In what notation is time measured.",
+          "values": [
+            "day",
+            "month",
+            "year"
+          ]
+        },
+        {
+          "name": "pending_balance_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum pending balance."
+        },
+        {
+          "name": "pending_balance_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum pending balance."
+        },
+        {
+          "name": "d2_last_match_date_later",
+          "in": "query",
+          "type": "integer",
+          "description": "Last match of Dota 2 is later than."
+        },
+        {
+          "name": "d2_last_match_date_later_period",
+          "in": "query",
+          "type": "string",
+          "description": "In what notation is time measured.",
+          "values": [
+            "day",
+            "month",
+            "year"
+          ]
+        },
+        {
+          "name": "d2_low_priority_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of Dota 2 low priority games."
+        },
+        {
+          "name": "d2_low_priority_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of Dota 2 low priority games."
+        },
+        {
+          "name": "d2_low_priority",
+          "in": "query",
+          "type": "string",
+          "description": "Dota 2 low priority is active.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "d2_ranked",
+          "in": "query",
+          "type": "string",
+          "description": "Dota 2 ranked matchmaking unlocked.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "spend_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum total spend amount."
+        },
+        {
+          "name": "spend_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum total spend amount."
+        },
+        {
+          "name": "vacnet",
+          "in": "query",
+          "type": "string",
+          "description": "Has access to VacNet labeling portal.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "d2_comm_score_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum Dota 2 comm score."
+        },
+        {
+          "name": "d2_comm_score_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum Dota 2 comm score."
+        },
+        {
+          "name": "licenses_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of licenses."
+        },
+        {
+          "name": "licenses_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of licenses."
+        },
+        {
+          "name": "deadlock_game_count_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of Deadlock matches."
+        },
+        {
+          "name": "deadlock_game_count_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of Deadlock matches."
+        },
+        {
+          "name": "deadlock_win_count_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum number of Deadlock wins."
+        },
+        {
+          "name": "deadlock_win_count_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum number of Deadlock wins."
+        },
+        {
+          "name": "deadlock_rank_min",
+          "in": "query",
+          "type": "string",
+          "description": "Minimum rank in Deadlock.",
+          "values": [
+            "Acolyte",
+            "Ascendant",
+            "Emissary",
+            "Eternus",
+            "Initiate",
+            "Mystic",
+            "Obscurus",
+            "Oracle",
+            "Phantom",
+            "Ritualist",
+            "Seeker",
+            "Sentinel"
+          ]
+        },
+        {
+          "name": "deadlock_rank_max",
+          "in": "query",
+          "type": "string",
+          "description": "Maximum rank in Deadlock.",
+          "values": [
+            "Acolyte",
+            "Ascendant",
+            "Emissary",
+            "Eternus",
+            "Initiate",
+            "Mystic",
+            "Obscurus",
+            "Oracle",
+            "Phantom",
+            "Ritualist",
+            "Seeker",
+            "Sentinel"
+          ]
+        },
+        {
+          "name": "deadlock_last_match_date",
+          "in": "query",
+          "type": "integer",
+          "description": "How old is last match of Deadlock."
+        },
+        {
+          "name": "deadlock_last_match_date_period",
+          "in": "query",
+          "type": "string",
+          "description": "In what notation is time measured.",
+          "values": [
+            "day",
+            "month",
+            "year"
+          ]
+        },
+        {
+          "name": "deadlock_last_match_date_later",
+          "in": "query",
+          "type": "integer",
+          "description": "Last match of Deadlock is later than."
+        },
+        {
+          "name": "deadlock_last_match_date_later_period",
+          "in": "query",
+          "type": "string",
+          "description": "In what notation is time measured.",
+          "values": [
+            "day",
+            "month",
+            "year"
+          ]
+        },
+        {
+          "name": "tel",
+          "in": "query",
+          "type": "string",
+          "description": "Has linked phone number.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
+        },
+        {
+          "name": "authenticator_type[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of Steam Guard schemes: 0 - none, 1 - email, 2 - mobile authenticator.",
+          "items": "integer",
+          "values": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "description": "Displays a list of accounts in a specific category according to your parameters."
+    },
     "Category.Mihoyo": {
       "method": "GET",
       "path": "/mihoyo",
@@ -1960,7 +3223,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of Zenless Zone Zero characters.",
           "items": "integer",
-          "valueCount": 62
+          "valueCount": 64
         },
         {
           "name": "zenless_character_cinemas",
@@ -1982,7 +3245,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of Zenless Zone Zero weapons.",
           "items": "integer",
-          "valueCount": 101
+          "valueCount": 105
         },
         {
           "name": "zenless_legendary_min",
@@ -2553,7 +3816,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 159
+          "valueCount": 161
         },
         {
           "name": "not_country[]",
@@ -2561,7 +3824,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 159
+          "valueCount": 161
         },
         {
           "name": "daybreak",
@@ -3207,7 +4470,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "not_country[]",
@@ -3215,7 +4478,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "daybreak",
@@ -3544,6 +4807,12 @@ export const marketCatalog: EndpointCatalog = {
           "in": "query",
           "type": "integer",
           "description": "Maximum number of mutual contacts (both sides added each other)."
+        },
+        {
+          "name": "premium_expiration_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Premium subscription is active and expires no later than this time from now."
         }
       ],
       "description": "Displays a list of accounts in a specific category according to your parameters."
@@ -4649,7 +5918,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "not_country[]",
@@ -4657,7 +5926,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "gmin",
@@ -5316,7 +6585,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "not_country[]",
@@ -5324,7 +6593,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "clan_members_min",
@@ -6088,7 +7357,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "not_country[]",
@@ -6096,7 +7365,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "daybreak",
@@ -6220,7 +7489,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "Skins.",
           "items": "string",
-          "valueCount": 3202
+          "valueCount": 3226
         },
         {
           "name": "pickaxe[]",
@@ -6228,7 +7497,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "Pickaxes.",
           "items": "string",
-          "valueCount": 2393
+          "valueCount": 2420
         },
         {
           "name": "dance[]",
@@ -6236,7 +7505,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "Dances.",
           "items": "string",
-          "valueCount": 2274
+          "valueCount": 2304
         },
         {
           "name": "glider[]",
@@ -6244,7 +7513,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "Gliders.",
           "items": "string",
-          "valueCount": 769
+          "valueCount": 778
         },
         {
           "name": "platform[]",
@@ -6261,7 +7530,6 @@ export const marketCatalog: EndpointCatalog = {
             "GooglePlay",
             "IOSAppStore",
             "Live",
-            "LivePCKorea",
             "Nintendo",
             "OneStoreKorea",
             "PSN",
@@ -6497,7 +7765,19 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of Fortnite skins (outfits) the account must not have.",
           "items": "string",
-          "valueCount": 3202
+          "valueCount": 3226
+        },
+        {
+          "name": "stw_founder_codes_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum STW founder codes."
+        },
+        {
+          "name": "stw_founder_codes_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum STW founder codes."
         }
       ],
       "description": "Displays a list of accounts in a specific category according to your parameters."
@@ -7521,7 +8801,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "not_country[]",
@@ -7529,7 +8809,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "daybreak",
@@ -8324,7 +9604,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 170
+          "valueCount": 172
         },
         {
           "name": "not_country[]",
@@ -8332,7 +9612,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 170
+          "valueCount": 172
         },
         {
           "name": "min_servers",
@@ -9191,7 +10471,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "not_country[]",
@@ -9199,7 +10479,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "cookies",
@@ -9526,7 +10806,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "not_country[]",
@@ -9534,7 +10814,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 128
+          "valueCount": 169
         },
         {
           "name": "tel",
@@ -9860,6 +11140,11 @@ export const marketCatalog: EndpointCatalog = {
           "description": "List of allowed subscriptions.",
           "items": "string",
           "values": [
+            "antigravity_enterprise",
+            "antigravity_plus",
+            "antigravity_pro",
+            "antigravity_standard",
+            "antigravity_ultra",
             "chatgpteduplan",
             "chatgptenterpriseplan",
             "chatgptgoplan",
@@ -9969,6 +11254,7 @@ export const marketCatalog: EndpointCatalog = {
           "description": "List of allowed LLM services.",
           "items": "string",
           "values": [
+            "antigravity",
             "chatgpt",
             "claude",
             "cursor",
@@ -9987,6 +11273,7 @@ export const marketCatalog: EndpointCatalog = {
           "description": "List of excluded LLM services.",
           "items": "string",
           "values": [
+            "antigravity",
             "chatgpt",
             "claude",
             "cursor",
@@ -10617,7 +11904,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 136
+          "valueCount": 159
         },
         {
           "name": "not_country",
@@ -10625,7 +11912,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 136
+          "valueCount": 159
         },
         {
           "name": "reg",
@@ -11607,7 +12894,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of allowed countries.",
           "items": "string",
-          "valueCount": 273
+          "valueCount": 110
         },
         {
           "name": "not_country[]",
@@ -11615,7 +12902,7 @@ export const marketCatalog: EndpointCatalog = {
           "type": "array",
           "description": "List of disallowed countries.",
           "items": "string",
-          "valueCount": 273
+          "valueCount": 110
         },
         {
           "name": "hypixel_ban",
@@ -11781,6 +13068,17 @@ export const marketCatalog: EndpointCatalog = {
           "in": "query",
           "type": "integer",
           "description": "Maximum number of Minecoins."
+        },
+        {
+          "name": "gta6",
+          "in": "query",
+          "type": "string",
+          "description": "Has GTA VI.",
+          "values": [
+            "yes",
+            "no",
+            "nomatter"
+          ]
         }
       ],
       "description": "Displays a list of accounts in a specific category according to your parameters."
@@ -12367,6 +13665,370 @@ export const marketCatalog: EndpointCatalog = {
       ],
       "description": "Displays a list of accounts in a specific category according to your parameters."
     },
+    "Category.PSN": {
+      "method": "GET",
+      "path": "/psn",
+      "summary": "PSN",
+      "scopes": [
+        "market"
+      ],
+      "params": [
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string",
+          "description": "Next page cursor."
+        },
+        {
+          "name": "pmin",
+          "in": "query",
+          "type": "number",
+          "description": "Minimal price of account (Inclusive)."
+        },
+        {
+          "name": "pmax",
+          "in": "query",
+          "type": "number",
+          "description": "Maximum price of account (Inclusive)."
+        },
+        {
+          "name": "title",
+          "in": "query",
+          "type": "string",
+          "description": "The word or words contained in the account title."
+        },
+        {
+          "name": "order_by",
+          "in": "query",
+          "type": "string",
+          "description": "Order by.",
+          "values": [
+            "price_to_up",
+            "price_to_down",
+            "pdate_to_down",
+            "pdate_to_up",
+            "pdate_to_down_upload",
+            "pdate_to_up_upload",
+            "edate_to_up",
+            "edate_to_down",
+            "ddate_to_up",
+            "ddate_to_down",
+            "auto_buy_diff_to_up",
+            "auto_buy_diff_to_down"
+          ]
+        },
+        {
+          "name": "tag_id[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of tag ids (Tag list is available via GET /me).",
+          "items": "integer"
+        },
+        {
+          "name": "not_tag_id[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of tag ids that won't be included (Tag list is available via GET /me).",
+          "items": "integer"
+        },
+        {
+          "name": "public_tag_id[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of tag ids (Tag list is available via GET /me).",
+          "items": "integer"
+        },
+        {
+          "name": "not_public_tag_id[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of tag ids that won't be included (Tag list is available via GET /me).",
+          "items": "integer"
+        },
+        {
+          "name": "origin[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of account origins.",
+          "items": "string",
+          "values": [
+            "brute",
+            "phishing",
+            "stealer",
+            "autoreg",
+            "personal",
+            "resale",
+            "dummy",
+            "self_registration",
+            "retrieve_via_support"
+          ]
+        },
+        {
+          "name": "not_origin[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of account origins that won't be included.",
+          "items": "string",
+          "values": [
+            "brute",
+            "phishing",
+            "stealer",
+            "autoreg",
+            "personal",
+            "resale",
+            "dummy",
+            "self_registration",
+            "retrieve_via_support"
+          ]
+        },
+        {
+          "name": "user_id",
+          "in": "query",
+          "type": "integer",
+          "description": "Search accounts of user."
+        },
+        {
+          "name": "nsb",
+          "in": "query",
+          "type": "boolean",
+          "description": "Not sold before."
+        },
+        {
+          "name": "sb",
+          "in": "query",
+          "type": "boolean",
+          "description": "Sold before."
+        },
+        {
+          "name": "nsb_by_me",
+          "in": "query",
+          "type": "boolean",
+          "description": "Not sold by me before."
+        },
+        {
+          "name": "sb_by_me",
+          "in": "query",
+          "type": "boolean",
+          "description": "Sold by me before."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "type": "string",
+          "description": "Currency in which the cost of the account will be searched.",
+          "values": [
+            "rub",
+            "uah",
+            "kzt",
+            "byn",
+            "usd",
+            "eur",
+            "gbp",
+            "cny",
+            "try",
+            "jpy",
+            "brl"
+          ]
+        },
+        {
+          "name": "email_login_data",
+          "in": "query",
+          "type": "boolean",
+          "description": "Has email login data."
+        },
+        {
+          "name": "email_provider[]",
+          "in": "query",
+          "type": "array",
+          "description": "Email provider.",
+          "items": "string",
+          "values": [
+            "other",
+            "rambler",
+            "outlook",
+            "firstmail",
+            "notletters",
+            "mail_ru"
+          ]
+        },
+        {
+          "name": "not_email_provider[]",
+          "in": "query",
+          "type": "array",
+          "description": "Email provider.",
+          "items": "string",
+          "values": [
+            "other",
+            "rambler",
+            "outlook",
+            "firstmail",
+            "notletters",
+            "mail_ru"
+          ]
+        },
+        {
+          "name": "parse_same_item_ids",
+          "in": "query",
+          "type": "boolean",
+          "description": "Parse same item ids."
+        },
+        {
+          "name": "game[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of games.",
+          "items": "string"
+        },
+        {
+          "name": "country[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of allowed countries.",
+          "items": "string",
+          "values": [
+            "AE",
+            "AR",
+            "AU",
+            "BE",
+            "BG",
+            "BO",
+            "BR",
+            "CA",
+            "CH",
+            "CL",
+            "CN",
+            "CO",
+            "CR",
+            "CZ",
+            "DE",
+            "EC",
+            "ES",
+            "FI",
+            "FR",
+            "GB",
+            "GR",
+            "GT",
+            "HK",
+            "HR",
+            "ID",
+            "IL",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "KW",
+            "MX",
+            "MY",
+            "NL",
+            "NO",
+            "NZ",
+            "OM",
+            "PE",
+            "PL",
+            "PT",
+            "RO",
+            "SA",
+            "SE",
+            "SG",
+            "SI",
+            "SK",
+            "SV",
+            "TH",
+            "TR",
+            "TW",
+            "UA",
+            "US",
+            "ZA"
+          ]
+        },
+        {
+          "name": "not_country[]",
+          "in": "query",
+          "type": "array",
+          "description": "List of disallowed countries.",
+          "items": "string"
+        },
+        {
+          "name": "plus_tier[]",
+          "in": "query",
+          "type": "array",
+          "description": "PS Plus tiers.",
+          "items": "string",
+          "values": [
+            "Essential",
+            "Extra",
+            "None",
+            "Premium"
+          ]
+        },
+        {
+          "name": "gmin",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum count of games."
+        },
+        {
+          "name": "gmax",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum count of games."
+        },
+        {
+          "name": "ps4_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum count of PS4 games."
+        },
+        {
+          "name": "ps4_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum count of PS4 games."
+        },
+        {
+          "name": "ps5_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum count of PS5 games."
+        },
+        {
+          "name": "ps5_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum count of PS5 games."
+        },
+        {
+          "name": "device_min",
+          "in": "query",
+          "type": "integer",
+          "description": "Minimum count of linked devices."
+        },
+        {
+          "name": "device_max",
+          "in": "query",
+          "type": "integer",
+          "description": "Maximum count of linked devices."
+        },
+        {
+          "name": "reg",
+          "in": "query",
+          "type": "integer",
+          "description": "How old is the account?."
+        },
+        {
+          "name": "reg_period",
+          "in": "query",
+          "type": "string",
+          "description": "In what notation is time measured.",
+          "values": [
+            "day",
+            "month",
+            "year"
+          ]
+        }
+      ],
+      "description": "Displays a list of accounts in a specific category according to your parameters."
+    },
     "Category.CapCut": {
       "method": "GET",
       "path": "/capcut",
@@ -12694,6 +14356,7 @@ export const marketCatalog: EndpointCatalog = {
           "description": "Category name.",
           "values": [
             "steam",
+            "steam-token",
             "telegram",
             "epicgames",
             "riot",
@@ -12715,7 +14378,8 @@ export const marketCatalog: EndpointCatalog = {
             "mihoyo",
             "warface",
             "hytale",
-            "onlyfans"
+            "onlyfans",
+            "psn"
           ],
           "required": true
         }
@@ -12737,6 +14401,7 @@ export const marketCatalog: EndpointCatalog = {
           "description": "Category name.",
           "values": [
             "steam",
+            "steam-token",
             "telegram",
             "epicgames",
             "riot",
@@ -12758,7 +14423,8 @@ export const marketCatalog: EndpointCatalog = {
             "mihoyo",
             "warface",
             "hytale",
-            "onlyfans"
+            "onlyfans",
+            "psn"
           ],
           "required": true
         }
@@ -13356,12 +15022,14 @@ export const marketCatalog: EndpointCatalog = {
             13,
             14,
             15,
+            16,
             17,
             18,
             19,
             20,
             21,
             22,
+            23,
             24,
             28,
             30,
@@ -13637,12 +15305,14 @@ export const marketCatalog: EndpointCatalog = {
             13,
             14,
             15,
+            16,
             17,
             18,
             19,
             20,
             21,
             22,
+            23,
             24,
             28,
             30,
